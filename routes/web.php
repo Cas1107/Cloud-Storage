@@ -6,10 +6,11 @@ use App\Http\Controllers\RegisteredUserController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth')->group(function () {
-    Route::get('/', function () {
-        return view('index');
-    })->name('home');
+    Route::get('/', [FileUploadController::class, 'index'])->name('home');
     Route::post('/files', [FileUploadController::class, 'store'])->name('files.store');
+    Route::get('/files/{id}/preview', [FileUploadController::class, 'preview'])->whereNumber('id')->name('files.preview');
+    Route::get('/files/{id}/download', [FileUploadController::class, 'download'])->whereNumber('id')->name('files.download');
+    Route::delete('/files/{id}', [FileUploadController::class, 'destroy'])->whereNumber('id')->name('files.destroy');
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });
 
