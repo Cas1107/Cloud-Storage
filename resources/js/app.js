@@ -1,1 +1,1 @@
-import './chart.js';
+import './charts.js';
