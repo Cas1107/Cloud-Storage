@@ -1,19 +1,12 @@
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Inloggen | Cloud Storage</title>
-</head>
-<body>
-    <main>
+<x-layout title="Inloggen" class="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-4 py-8">
+    <div class="card">
         <h1>Inloggen</h1>
 
         @if (session('status'))
             <p role="status">{{ session('status') }}</p>
         @endif
 
-        <form method="POST" action="{{ route('login.store') }}">
+        <form class="mt-6 space-y-4" method="POST" action="{{ route('login.store') }}">
             @csrf
 
             <div>
@@ -34,12 +27,12 @@
                 @enderror
             </div>
 
-            <button type="submit">Inloggen</button>
+            <button class="primary w-full py-3" type="submit">Inloggen</button>
         </form>
 
-        <form method="GET" action="{{ route('register') }}">
-            <button type="submit">Account aanmaken</button>
-        </form>
-    </main>
-</body>
-</html>
+        <p class="mt-6 text-center">
+            Nog geen account?
+            <a class="link" href="{{ route('register') }}">Account aanmaken</a>
+        </p>
+    </div>
+</x-layout>
